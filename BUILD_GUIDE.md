@@ -340,6 +340,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLesson, lessons } from "@/data/lessons";
 
+// Let this page wait for the address before it draws.
+export const instant = false;
+
 export function generateStaticParams() {
   return lessons.map((lesson) => ({ slug: lesson.slug }));
 }
@@ -391,6 +394,7 @@ export default async function LessonPage({
 - `const { slug } = ...` pulls `slug` out of an object. This is called **destructuring**.
 - `!lesson` means "there is no lesson".
 - `generateStaticParams` lists the known lessons, so Next.js can prepare those pages before anyone visits.
+- `instant = false` tells Next.js that this page may wait for its address. Without it, unknown addresses such as `/lessons/banana` log an error at `await params` during development.
 
 **Try it:** add a third lesson to `lessons.ts`. A new page appears and you didn't write any page code. That is why we separated data from design.
 
@@ -616,6 +620,9 @@ import { getLesson, lessons } from "@/data/lessons";
 const diagrams: Record<string, ComponentType | undefined> = {
   "box-constraints": ConstraintsDiagram,
 };
+
+// Let this page wait for the address before it draws.
+export const instant = false;
 
 export function generateStaticParams() {
   return lessons.map((lesson) => ({ slug: lesson.slug }));

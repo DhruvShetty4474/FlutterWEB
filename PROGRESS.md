@@ -4,7 +4,7 @@ Read this first to continue the project on another computer or in a new Claude s
 
 ## Current step
 
-**Step 4, part 1:** create `src/app/lessons/[slug]/page.tsx` as a tiny page that shows only the slug from the address. Part 2 then uses `getLesson` to show the real lesson.
+**Step 4, part 3:** add `explanation: string[]` and `docsUrl: string` to the `Lesson` type and both lessons, then show them on the lesson page with a back link. `dartCode` comes in Step 5 and `level` can be added any time.
 
 ## Done
 
@@ -12,6 +12,8 @@ Read this first to continue the project on another computer or in a new Claude s
 - [x] Step 2, part 1: `src/data/lessons.ts` with the `Lesson` type and two lessons
 - [x] Step 3, part 1: home page lists the lessons with `map` and `key`
 - [x] Step 3, part 2: Tailwind cards, `Link`, icon; learned default and named exports
+- [x] Step 4, part 1: `[slug]` page shows the slug from the address
+- [x] Step 4, part 2: `getLesson`, `notFound()` and `instant = false`
 
 ## To do
 
